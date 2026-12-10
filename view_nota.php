@@ -30,7 +30,7 @@ $status = $order['status_order'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nota Digital - <?php echo htmlspecialchars($order['nama_siswa']); ?></title>
+    <title>Nota Digital - <?php echo $order['nama_siswa']; ?></title>
     <!-- JsBarcode Library -->
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
     <style>
@@ -48,7 +48,6 @@ $status = $order['status_order'];
         .status-po { background: #1e293b; color: #fff; }
         .status-ready { background: #10b981; color: #fff; } 
         .status-diambil { background: #3b82f6; color: #fff; } 
-        .status-batal { background: #ef4444; color: #fff; }
 
         .barcode-area { text-align: center; margin: 20px 0; }
         #barcodeImg { max-width: 100%; height: 60px; }
@@ -64,12 +63,12 @@ $status = $order['status_order'];
         .delivery-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; color: #1e3a8a; }
         .footer { margin-top: 30px; font-size: 11px; color: #94a3b8; text-align: center; line-height: 1.6; }
 
-        /* FORMAT KHUSUS PRINTER THERMAL */
+        /* FORMAT KHUSUS PRINTER THERMAL (REVISI MINOR) */
         @media print {
             body { background: #fff; padding: 0; }
             .no-print { display: none; }
             .container { 
-                width: 80mm;
+                width: 80mm; /* Lebar standar kertas thermal */
                 max-width: 80mm;
                 box-shadow: none; 
                 padding: 5mm;
@@ -88,7 +87,7 @@ $status = $order['status_order'];
     <!-- Tombol Cetak Struk (Hanya Muncul di Layar) -->
     <div class="no-print">
         <button onclick="window.print()" class="btn-thermal">
-            CETAK STRUK (THERMAL)
+             CETAK STRUK (THERMAL)
         </button>
     </div>
 
@@ -101,7 +100,6 @@ $status = $order['status_order'];
                 $class_status = "status-po";
                 if($status == 'ready') $class_status = "status-ready";
                 if($status == 'diambil') $class_status = "status-diambil";
-                if($status == 'batal') $class_status = "status-batal";
             ?>
             <div class="status-badge <?php echo $class_status; ?>">
                 Status: <?php echo strtoupper($status); ?>
@@ -115,12 +113,12 @@ $status = $order['status_order'];
 
         <div class="info-row">
             <div class="info-label">Nama Siswa</div>
-            <div class="info-value"><?php echo strtoupper(htmlspecialchars($order['nama_siswa'])); ?></div>
+            <div class="info-value"><?php echo strtoupper($order['nama_siswa']); ?></div>
         </div>
 
         <div class="info-row">
             <div class="info-label">Unit / Kelas</div>
-            <div style="font-size:14px; font-weight: 600;"><?php echo htmlspecialchars($order['jenjang_siswa']); ?> - <?php echo htmlspecialchars($order['kelas_calon']); ?></div>
+            <div style="font-size:14px; font-weight: 600;"><?php echo $order['jenjang_siswa']; ?> - <?php echo $order['kelas_calon']; ?></div>
         </div>
 
         <table>
@@ -135,13 +133,13 @@ $status = $order['status_order'];
                 <?php while($row = mysqli_fetch_assoc($q_detail)): ?>
                 <tr>
                     <td>
-                        <?php echo htmlspecialchars($row['nama_produk']); ?>
+                        <?php echo $row['nama_produk']; ?>
                         <?php if(!empty($row['catatan_item'])): ?>
-                            <br><small style="color:#64748b; font-size:10px; font-style: italic;"><?php echo htmlspecialchars($row['catatan_item']); ?></small>
+                            <br><small style="color:#64748b; font-size:10px; font-style: italic;"><?php echo $row['catatan_item']; ?></small>
                         <?php endif; ?>
                     </td>
-                    <td style="text-align:center"><b><?php echo htmlspecialchars($row['ukuran']); ?></b></td>
-                    <td style="text-align:center"><?php echo (int)$row['qty']; ?></td>
+                    <td style="text-align:center"><b><?php echo $row['ukuran']; ?></b></td>
+                    <td style="text-align:center"><?php echo $row['qty']; ?></td>
                 </tr>
                 <?php endwhile; ?>
             </tbody>
@@ -152,7 +150,7 @@ $status = $order['status_order'];
             <div class="delivery-box">
                 <small style="font-weight:bold; text-transform:uppercase;">Sudah Diserahkan</small>
                 <div style="font-size:13px; margin-top:5px;">
-                    Penerima: <b><?php echo strtoupper(htmlspecialchars($order['nama_pengambil'])); ?></b><br>
+                    Penerima: <b><?php echo strtoupper($order['nama_pengambil']); ?></b><br>
                     Waktu: <?php echo date('d/m/Y H:i', strtotime($order['tgl_ambil'])); ?>
                 </div>
             </div>
@@ -160,7 +158,7 @@ $status = $order['status_order'];
 
         <div class="footer">
             Tgl Pengukuran: <?php echo date('d/m/Y', strtotime($order['tgl_ukur'])); ?><br>
-            Gelombang: <?php echo htmlspecialchars($order['nama_gelombang'] ?? '-'); ?><br><br>
+            Gelombang: <?php echo $order['nama_gelombang'] ?? '-'; ?><br><br>
             <i>*Tunjukkan Barcode ini kepada petugas kedai saat pengambilan barang fisik.</i>
         </div>
     </div>

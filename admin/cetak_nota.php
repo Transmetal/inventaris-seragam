@@ -127,7 +127,7 @@ $kode_transaksi = "ORD-" . $id_order;
 
     <div class="no-print-nav">
         <button onclick="window.print()" class="btn btn-print">🖨️ CETAK NOTA SEKARANG</button>
-        <button onclick="window.close()" class="btn btn-close">TUTUP</button>
+        <a href="riwayat_transaksi.php" class="btn btn-close" style="text-decoration:none;">TUTUP</a>
     </div>
 
     <div class="container">
@@ -153,7 +153,6 @@ $kode_transaksi = "ORD-" . $id_order;
                 <small>Diberikan Kepada:</small>
                 <strong><?php echo $order['nama_siswa']; ?></strong>
                 Kelas: <?php echo $order['kelas_calon']; ?> (Unit: <?php echo $order['jenjang_siswa']; ?>)<br>
-                Bordir Nama: <b><?php echo $order['bordir_nama'] ?: '-'; ?></b>
             </div>
             <div class="info-box" style="text-align: right;">
                 <small>Status Pengambilan:</small><br>

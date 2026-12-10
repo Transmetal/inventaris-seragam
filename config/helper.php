@@ -6,7 +6,7 @@ if (session_status() == PHP_SESSION_NONE) {
 
 // 1. CEK LOGIN
 if (!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
-    header("Location: ../login.php");
+    header("Location: ../index.php");
     exit;
 }
 

@@ -126,7 +126,7 @@ $jml_pending = mysqli_fetch_assoc($q_pending)['total'] ?? 0;
             <!-- Akses Admin Kedai -->
             <?php if($role == 'admin'): ?>
                 <a href="input_ukur.php" class="quick-card">
-                    <div class="quick-icon"><i class="ph-fill ph-measuring-tape"></i></div>
+                    <div class="quick-icon"><i class="ph-fill ph-ruler"></i></div>
                     <div class="quick-title">Pengukuran</div>
                     <p class="quick-desc">Input data ukuran siswa</p>
                 </a>

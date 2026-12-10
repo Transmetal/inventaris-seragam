@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$db   = "db_seragam"; // Pastikan nama DB sesuai yang kita buat di CMD tadi
+$db   = "db_seragam"; // Pastikan sama persis dengan nama database di phpMyAdmin XAMPP kamu
 
 $conn = mysqli_connect($host, $user, $pass, $db);
 
