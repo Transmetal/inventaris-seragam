@@ -17,8 +17,8 @@ $unreads = mysqli_fetch_assoc($q_notif)['unread'] ?? 0;
             <i class="ph-fill ph-house" style="font-size: 24px;"></i>
         </div>
         <div class="brand-text">
-            <strong style="font-size: 16px; color: #1e293b; letter-spacing: 1px; display: block;">KEDAI</strong>
-            <span style="font-size: 11px; color: #64748b; font-weight: 700; letter-spacing: 1px;">NUSAPUTERA</span>
+            <strong style="font-size: 16px; color: #1e293b; letter-spacing: 1px; display: block;">INVENTARIS</strong>
+            <span style="font-size: 11px; color: #64748b; font-weight: 700; letter-spacing: 1px;">SERAGAM</span>
         </div>
     </div>
 
@@ -111,7 +111,7 @@ $unreads = mysqli_fetch_assoc($q_notif)['unread'] ?? 0;
 
     <!-- Logout -->
     <div style="margin-top: 40px; padding-bottom: 30px;">
-        <a href="../logout.php" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #fff1f2; color: #e11d48; border: 1px solid #fecaca; padding: 12px; border-radius: 10px; font-weight: bold; text-decoration: none; box-sizing: border-box;">
+        <a href="..kedai/logout.php" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #fff1f2; color: #e11d48; border: 1px solid #fecaca; padding: 12px; border-radius: 10px; font-weight: bold; text-decoration: none; box-sizing: border-box;">
             <i class="ph-bold ph-sign-out"></i> Keluar Sistem
         </a>
     </div>
